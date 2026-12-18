@@ -473,7 +473,7 @@
      ------------------------------------------------------------------------ */
   const form = $('[data-form]');
   if (form) {
-    const WHATSAPP = '919876543210';
+    const WHATSAPP = '919944413977';
     const status = $('[data-form-status]', form);
     const rules = {
       name: (v) => (v.trim().length >= 2 ? '' : 'Please enter your name.'),
