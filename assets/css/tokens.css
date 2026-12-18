@@ -1,0 +1,164 @@
+/* ==========================================================================
+   BuildTech Constructions — design tokens
+   Every colour, size, space, radius, duration and layer on the site
+   resolves to one of these. Components never use raw values.
+   ========================================================================== */
+
+:root {
+  /* ---------- Colour: neutrals (warm, like lime plaster and charcoal) ---------- */
+  --ink:          #0f0f0d;   /* dark surfaces, primary text on light */
+  --ink-2:        #1b1b18;   /* raised dark surface */
+  --ink-3:        #272723;   /* hover on dark surface */
+  --paper:        #f5f3ef;   /* page background */
+  --paper-2:      #ebe8e2;   /* raised light surface, image placeholders */
+  --white:        #ffffff;
+
+  --text:         var(--ink);
+  --text-2:       #4f4d48;   /* secondary text on paper — 7.6:1 */
+  --text-3:       #6c6963;   /* meta text on paper — 4.9:1 */
+  --line:         rgba(15, 15, 13, 0.12);
+  --line-strong:  rgba(15, 15, 13, 0.22);
+
+  --on-dark:      #f5f3ef;
+  --on-dark-2:    rgba(245, 243, 239, 0.72);  /* 9.2:1 on ink */
+  --on-dark-3:    rgba(245, 243, 239, 0.56);  /* 5.9:1 on ink, 5.3:1 on ink-2 */
+  --line-dark:    rgba(245, 243, 239, 0.14);
+
+  /* ---------- Colour: brand ---------- */
+  /* Laterite — the red earth that South Indian buildings stand on. */
+  --accent:       #b4441c;   /* text + fills on paper — 5.0:1; white on it — 5.5:1 */
+  --accent-press: #973812;
+  --accent-light: #ec7a4b;   /* accent on dark surfaces — 6.8:1 on ink */
+  --accent-wash:  rgba(180, 68, 28, 0.08);
+
+  --success:      #2f7a4b;
+  --danger:       #b3261e;
+  --success-light: #9fd8b0;  /* on dark surfaces */
+  --danger-light:  #f6a294;  /* on dark surfaces — 8.9:1 on ink-2 */
+
+  /* ---------- Typography ---------- */
+  /* System fonts first: they ship optical sizing and tracking tables. */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable Display",
+          "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Size, leading and tracking travel together. Larger = tighter. */
+  --fs-mega:    clamp(3.5rem, 13.5vw, 13rem);
+  --fs-display: clamp(2.5rem, 6.4vw, 6rem);
+  --fs-statement: clamp(1.625rem, 3.3vw, 2.875rem);
+  --fs-h2:      clamp(2.125rem, 4.2vw, 3.75rem);
+  --fs-h3:      clamp(1.5rem, 2.3vw, 2.125rem);
+  --fs-h4:      clamp(1.1875rem, 1.4vw, 1.3125rem);
+  --fs-lead:    clamp(1.1875rem, 1.55vw, 1.4375rem);
+  --fs-body:    1.0625rem;
+  --fs-small:   0.9375rem;
+  --fs-micro:   0.8125rem;
+
+  --lh-mega:    0.86;
+  --lh-display: 0.98;
+  --lh-statement: 1.22;
+  --lh-h2:      1.07;
+  --lh-h3:      1.16;
+  --lh-h4:      1.3;
+  --lh-lead:    1.42;
+  --lh-body:    1.58;
+  --lh-small:   1.5;
+
+  --tr-mega:    -0.055em;
+  --tr-display: -0.04em;
+  --tr-statement: -0.026em;
+  --tr-h2:      -0.03em;
+  --tr-h3:      -0.02em;
+  --tr-h4:      -0.012em;
+  --tr-lead:    -0.01em;
+  --tr-body:    -0.004em;
+  --tr-small:   0;
+  --tr-micro:   0.01em;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+  --fw-bold:    700;
+
+  /* ---------- Space (4pt base, rem so it scales with the user's text size) ---------- */
+  --s-1:  0.25rem;
+  --s-2:  0.5rem;
+  --s-3:  0.75rem;
+  --s-4:  1rem;
+  --s-5:  1.25rem;
+  --s-6:  1.5rem;
+  --s-7:  2rem;
+  --s-8:  2.5rem;
+  --s-9:  3rem;
+  --s-10: 4rem;
+  --s-11: 5rem;
+  --s-12: 6rem;
+  --s-13: 8rem;
+
+  --gutter:      clamp(1.25rem, 4.4vw, 3.5rem);
+  --container:   82rem;
+  --measure:     36rem;      /* comfortable line length for body copy */
+  --section-y:   clamp(5.5rem, 11vw, 10rem);
+  --section-gap: clamp(3rem, 6vw, 5.5rem);   /* heading → content */
+
+  /* ---------- Radius ---------- */
+  --r-xs:   0.5rem;
+  --r-s:    0.875rem;
+  --r-m:    1.25rem;
+  --r-l:    1.75rem;
+  --r-pill: 999px;
+
+  /* ---------- Depth ---------- */
+  --shadow-s: 0 1px 2px rgba(15, 15, 13, 0.06), 0 2px 8px rgba(15, 15, 13, 0.05);
+  --shadow-m: 0 2px 6px rgba(15, 15, 13, 0.06), 0 16px 40px rgba(15, 15, 13, 0.1);
+  --shadow-l: 0 4px 12px rgba(15, 15, 13, 0.08), 0 32px 80px rgba(15, 15, 13, 0.18);
+
+  /* ---------- Materials (translucent chrome; content scrolls beneath) ---------- */
+  --mat-light:      rgba(245, 243, 239, 0.72);
+  --mat-dark:       rgba(15, 15, 13, 0.58);
+  --mat-blur:       blur(20px) saturate(180%);
+  --mat-edge-light: rgba(15, 15, 13, 0.08);
+  --mat-edge-dark:  rgba(255, 255, 255, 0.12);
+
+  /* ---------- Motion ---------- */
+  /* Curves approximate a critically damped spring (no overshoot). */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);   /* mirror of --ease-out for exits */
+  --ease-inout:  cubic-bezier(0.65, 0, 0.35, 1);
+  --d-press:     100ms;
+  --d-fast:      200ms;
+  --d-base:      360ms;
+  --d-slow:      700ms;
+  --d-reveal:    1000ms;
+
+  /* ---------- Layers ---------- */
+  --z-raised: 2;
+  --z-sticky: 10;
+  --z-dock:   40;
+  --z-nav:    50;
+  --z-menu:   60;
+  --z-loader: 100;
+
+  --nav-h: 3.75rem;
+}
+
+/* ---------- Accessibility preferences ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --mat-light: rgba(245, 243, 239, 0.98);
+    --mat-dark:  rgba(15, 15, 13, 0.97);
+    --mat-blur:  none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-2:    #2e2d2a;
+    --text-3:    #45433f;
+    --line:      rgba(15, 15, 13, 0.4);
+    --on-dark-2: rgba(245, 243, 239, 0.9);
+    --on-dark-3: rgba(245, 243, 239, 0.8);
+    --line-dark: rgba(245, 243, 239, 0.45);
+    --mat-light: rgba(245, 243, 239, 0.98);
+    --mat-dark:  rgba(15, 15, 13, 0.98);
+  }
+}
